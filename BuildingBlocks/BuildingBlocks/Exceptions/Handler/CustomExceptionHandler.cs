@@ -34,9 +34,10 @@ namespace BuildingBlocks.Exceptions.Handler
                 exception.GetType().Name,
                 context.Response.StatusCode = StatusCodes.Status404NotFound
                 ),
+                // Unexpected errors can carry SQL or connection details, so they are only logged.
                 _ => (
-                exception.Message,
-                exception.GetType().Name,
+                "An unexpected error occurred.",
+                "InternalServerError",
                 context.Response.StatusCode = StatusCodes.Status500InternalServerError
                 )
             };
